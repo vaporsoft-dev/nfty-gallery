@@ -1,8 +1,9 @@
 name: publish
 
 # Rebuilds index.json from entries/ and deploys it (with tags.json) to GitHub Pages. Entries are sorted by owner id
-# then slug, so the same entries always give the same bytes. A merge or the nightly health run asks for this with
-# workflow_dispatch, because a push made with GITHUB_TOKEN does not start workflows.
+# then slug, so the same entries always give the same bytes. A merge asks for this with workflow_dispatch, because a
+# push made with GITHUB_TOKEN does not start workflows. The nightly health run pushes with a deploy key, so its push
+# starts this by itself.
 on:
   push:
     branches: [main]
